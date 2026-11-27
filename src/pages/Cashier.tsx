@@ -100,9 +100,9 @@ const Cashier = () => {
 
   return (
     <DashboardLayout>
-      <div className="flex flex-col lg:flex-row gap-6 h-full">
-        {/* Panel Produk - scrollable */}
-        <div className="lg:w-2/3 space-y-6 order-2 lg:order-1">
+      <div className="flex flex-col md:flex-row gap-6 h-full">
+        {/* Panel Produk - di kiri pada desktop/tablet */}
+        <div className="w-full md:w-3/5 lg:w-2/3 space-y-6">
           <CashierHeader
             branches={branches}
             selectedBranch={selectedBranch}
@@ -131,9 +131,9 @@ const Cashier = () => {
           )}
         </div>
         
-        {/* Panel Keranjang - sticky on desktop, hidden on mobile */}
-        <div className="hidden lg:block lg:w-1/3">
-          <div className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-6rem)] lg:overflow-auto">
+        {/* Panel Keranjang - di sisi kanan pada desktop & tablet view */}
+        <div className="hidden md:block md:w-2/5 lg:w-1/3">
+          <div className="md:sticky md:top-4 md:max-h-[calc(100vh-6rem)] md:overflow-auto">
             <CartPanel
               cart={cart}
               userRole={user?.role}

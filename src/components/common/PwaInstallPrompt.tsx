@@ -29,15 +29,15 @@ export const PwaInstallPrompt: React.FC = () => {
 
   return (
     <>
-      {/* Floating Install Button jika browser mendukung native prompt */}
+      {/* Floating Install Button di pojok kanan atas */}
       {canInstallNatively && (
-        <div className="fixed bottom-4 right-4 z-40 animate-in fade-in slide-in-from-bottom-3 duration-300">
+        <div className="fixed top-3 right-4 sm:top-4 sm:right-6 z-50 animate-in fade-in slide-in-from-top-3 duration-300">
           <Button
             onClick={() => triggerInstall()}
             size="sm"
-            className="shadow-lg bg-primary text-primary-foreground hover:bg-primary/90 flex items-center gap-2 rounded-full px-4 py-2 font-medium"
+            className="shadow-md bg-primary text-primary-foreground hover:bg-primary/90 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-3.5 h-3.5" />
             <span>Install Aplikasi</span>
           </Button>
         </div>
