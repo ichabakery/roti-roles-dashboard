@@ -219,7 +219,7 @@ export const EnhancedInventoryTable: React.FC<EnhancedInventoryTableProps> = ({
                   </TableCell>
                 )}
                 <TableCell className="font-mono text-xs text-muted-foreground">
-                  {item.product.sku || '—'}
+                  {item.product.sku || '-'}
                 </TableCell>
                 <TableCell className="font-medium">{item.product.name}</TableCell>
                 <TableCell className="text-muted-foreground">{item.branch.name}</TableCell>

@@ -31,7 +31,7 @@ export const Sidebar = ({ sidebarOpen, setSidebarOpen, user, onLogout }: Sidebar
   return (
     <>
       <div className={cn(
-        "bg-card border-r border-border transition-all duration-300 ease-in-out flex flex-col h-screen",
+        "bg-card border-r border-border transition-all duration-300 ease-in-out flex flex-col h-[100dvh]",
         isMobile ? (
           sidebarOpen 
             ? "fixed inset-y-0 left-0 z-50 w-64"
