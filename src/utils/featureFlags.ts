@@ -12,7 +12,15 @@ export const FEATURE_FLAGS = {
   
   // Demo mode with sample data
   DEMO_MODE: import.meta.env.VITE_DEMO_MODE === 'true' || false,
+
+  // Service lock / suspension notice
+  SERVICE_SUSPENDED: import.meta.env.VITE_SERVICE_SUSPENDED === 'false' ? false : true,
 } as const;
+
+/**
+ * Check if service suspension alert should be displayed
+ */
+export const isServiceSuspended = () => FEATURE_FLAGS.SERVICE_SUSPENDED;
 
 /**
  * Check if Simple Inventory V1 features should be enabled

@@ -6,6 +6,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { ServiceSuspendedModal } from '@/components/common/ServiceSuspendedModal';
+import { isServiceSuspended } from '@/utils/featureFlags';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -15,6 +17,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
   const isMobile = useIsMobile();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(!isMobile);
+  const [showSuspendedModal, setShowSuspendedModal] = useState(() => isServiceSuspended());
   const { user, logout } = useAuth();
   const { userBranch } = useUserBranch();
   const navigate = useNavigate();
@@ -80,6 +83,12 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           {children}
         </main>
       </div>
+
+      {/* Service Suspension Notice */}
+      <ServiceSuspendedModal 
+        isOpen={showSuspendedModal} 
+        onClose={() => setShowSuspendedModal(false)} 
+      />
     </div>
   );
 };
