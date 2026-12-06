@@ -51,7 +51,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex relative">
+    <div className="min-h-[100dvh] bg-background flex relative">
       {/* Mobile Overlay */}
       {isMobile && sidebarOpen && (
         <div 

@@ -45,7 +45,7 @@ const Delivery: React.FC = () => {
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-muted/30 flex flex-col -m-3 sm:-m-6">
+      <div className="min-h-[100dvh] bg-muted/30 flex flex-col -m-3 sm:-m-6">
         <DeliveryHeader 
           onRefresh={handleRefresh} 
           isRefreshing={isRefreshing} 
